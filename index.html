@@ -1,0 +1,150 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Home Appliance Store</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <header>
+        <div class="logo">Home<span>Appliances</span></div>
+
+        <nav>
+            <a href="#home">Home</a>
+            <a href="#products">Products</a>
+            <a href="#about">About</a>
+            <a href="#contact">Contact</a>
+        </nav>
+
+        <div class="cart">
+            🛒 Cart: <span id="cartCount">0</span>
+        </div>
+    </header>
+
+    <section id="home" class="hero">
+        <div>
+            <h1>Welcome to Home Appliance Store</h1>
+            <p>Quality appliances for a smarter and comfortable home.</p>
+            <button onclick="scrollToProducts()">Shop Now</button>
+        </div>
+    </section>
+
+    <section id="products" class="products-section">
+        <h2>Our Products</h2>
+
+        <div class="filters">
+            <input 
+                type="text" 
+                id="searchBox" 
+                placeholder="Search appliance..."
+                onkeyup="searchProducts()"
+            >
+
+            <select id="categoryFilter" onchange="filterProducts()">
+                <option value="all">All Categories</option>
+                <option value="Kitchen">Kitchen</option>
+                <option value="Cleaning">Cleaning</option>
+                <option value="Cooling">Cooling</option>
+                <option value="Laundry">Laundry</option>
+            </select>
+        </div>
+
+        <div class="product-container" id="productContainer">
+
+            <div class="product" data-category="Kitchen">
+                <div class="product-icon">🧊</div>
+                <h3>Refrigerator</h3>
+                <p>Double door energy-efficient refrigerator.</p>
+                <h4>₹45,000</h4>
+                <button onclick="addToCart('Refrigerator')">
+                    Add to Cart
+                </button>
+            </div>
+
+            <div class="product" data-category="Laundry">
+                <div class="product-icon">🧺</div>
+                <h3>Washing Machine</h3>
+                <p>Fully automatic washing machine.</p>
+                <h4>₹28,000</h4>
+                <button onclick="addToCart('Washing Machine')">
+                    Add to Cart
+                </button>
+            </div>
+
+            <div class="product" data-category="Cooling">
+                <div class="product-icon">❄️</div>
+                <h3>Air Conditioner</h3>
+                <p>Powerful and energy-saving air conditioner.</p>
+                <h4>₹38,000</h4>
+                <button onclick="addToCart('Air Conditioner')">
+                    Add to Cart
+                </button>
+            </div>
+
+            <div class="product" data-category="Kitchen">
+                <div class="product-icon">🍽️</div>
+                <h3>Microwave Oven</h3>
+                <p>Modern microwave oven for quick cooking.</p>
+                <h4>₹12,000</h4>
+                <button onclick="addToCart('Microwave Oven')">
+                    Add to Cart
+                </button>
+            </div>
+
+            <div class="product" data-category="Cleaning">
+                <div class="product-icon">🧹</div>
+                <h3>Vacuum Cleaner</h3>
+                <p>Powerful vacuum cleaner for home cleaning.</p>
+                <h4>₹8,500</h4>
+                <button onclick="addToCart('Vacuum Cleaner')">
+                    Add to Cart
+                </button>
+            </div>
+
+            <div class="product" data-category="Kitchen">
+                <div class="product-icon">🍞</div>
+                <h3>Toaster</h3>
+                <p>Easy-to-use toaster with multiple settings.</p>
+                <h4>₹2,500</h4>
+                <button onclick="addToCart('Toaster')">
+                    Add to Cart
+                </button>
+            </div>
+
+        </div>
+    </section>
+
+    <section id="about" class="about">
+        <h2>About Us</h2>
+        <p>
+            We provide high-quality home appliances at affordable prices.
+            Our goal is to make your home comfortable, modern and efficient.
+        </p>
+    </section>
+
+    <section id="contact" class="contact">
+        <h2>Contact Us</h2>
+
+        <form onsubmit="submitForm(event)">
+            <input type="text" id="name" placeholder="Enter your name" required>
+
+            <input type="email" id="email" placeholder="Enter your email" required>
+
+            <textarea id="message" placeholder="Enter your message" required></textarea>
+
+            <button type="submit">Send Message</button>
+        </form>
+
+        <p id="formMessage"></p>
+    </section>
+
+    <footer>
+        <p>© 2026 Home Appliance Store | All Rights Reserved</p>
+    </footer>
+
+    <script src="script.js"></script>
+
+</body>
+</html>
